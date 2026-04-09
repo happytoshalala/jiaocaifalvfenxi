@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《法律与生活》教材完全法条检索报告（第四版·授权性与命令性补全）</title>
+<style>
+  :root {
+    --primary: #1a365d;
+    --secondary: #2c5282;
+    --accent: #3182ce;
+    --light: #ebf8ff;
+    --border: #bee3f8;
+    --danger: #c53030;
+    --success: #276749;
+    --warning: #c05621;
+    --bg: #f7fafc;
+    --card: #ffffff;
+    --text: #1a202c;
+    --text-secondary: #4a5568;
+  }
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  
+  .header h1 {
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  
+  .header .subtitle {
+    font-size: 1.1em;
+    opacity: 0.85;
+  }
+  
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 20px;
+  }
+  
+  .theory-section {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border-left: 4px solid var(--accent);
+  }
+  
+  .theory-section h2 {
+    color: var(--primary);
+    font-size: 1.4em;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .theory-section h3 {
+    color: var(--secondary);
+    font-size: 1.15em;
+    margin: 16px 0 10px;
+  }
+  
+  .theory-section p, .theory-section li {
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  
+  .theory-section ul, .theory-section ol { padding-left: 20px; }
+  
+  .highlight-box {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0;
+  }
+  
+  .highlight-box strong { color: var(--primary); }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+  
+  .stat-card {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  
+  .stat-card .number {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  
+  .stat-card .label {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+  
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: var(--card);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  
+  .filter-btn {
+    padding: 8px 16px;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    background: white;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.2s;
+  }
+  
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  
+  .filter-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  
+  .section-title {
+    margin: 30px 0 16px;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, var(--light) 0%, transparent 100%);
+    border-left: 5px solid var(--primary);
+    border-radius: 0 8px 8px 0;
+  }
+  
+  .section-title h2 {
+    color: var(--primary);
+    font-size: 1.3em;
+  }
+  
+  .table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 20px;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    font-size: 0.9em;
+  }
+  
+  thead th {
+    background: var(--primary);
+    color: white;
+    padding: 12px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9em;
+    white-space: nowrap;
+  }
+  
+  tbody td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  
+  tbody tr:hover { background: #f7fafc; }
+  tbody tr:last-child td { border-bottom: none; }
+  
+  .original-text {
+    background: #fefce8;
+    border-left: 3px solid #eab308;
+    padding: 8px 12px;
+    margin: 6px 0;
+    font-size: 0.92em;
+    border-radius: 0 6px 6px 0;
+  }
+  
+  .supplement-text {
+    background: #f0fdf4;
+    border-left: 3px solid #22c55e;
+    padding: 8px 12px;
+    margin: 6px 0;
+    font-size: 0.88em;
+    border-radius: 0 6px 6px 0;
+  }
+  
+  .src-tag {
+    display: inline-block;
+    background: #22c55e;
+    color: white;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  
+  .type-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 600;
+    margin: 2px 0;
+    white-space: nowrap;
+  }
+  
+  .type-badge.complete { background: #dbeafe; color: #1d4ed8; }
+  .type-badge.aggregated { background: #dcfce7; color: #16a34a; }
+  .type-badge.forbidden { background: #fee2e2; color: #dc2626; }
+  .type-badge.authorized { background: #fef3c7; color: #92400e; }
+  .type-badge.command { background: #e0e7ff; color: #4338ca; }
+  .type-badge.new-entry { background: #fce7f3; color: #be185d; }
+  
+  .page-badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #4338ca;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+  
+  .element-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    margin: 2px 0;
+    line-height: 1.5;
+  }
+  
+  .element-tag.element-plaintiff { background: #fef3c7; color: #92400e; }
+  .element-tag.element-defendant { background: #dbeafe; color: #1e40af; }
+  
+  .legal-effect {
+    color: var(--danger);
+    font-weight: 600;
+  }
+  
+  .new-badge {
+    display: inline-block;
+    background: #fce7f3;
+    color: #be185d;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.75em;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+  
+  .note-section {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 30px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border-left: 4px solid var(--warning);
+  }
+  
+  .note-section h2 {
+    color: var(--warning);
+    font-size: 1.3em;
+    margin-bottom: 16px;
+  }
+  
+  .note-section h3 {
+    color: var(--primary);
+    font-size: 1.1em;
+    margin: 16px 0 8px;
+  }
+  
+  .note-section p, .note-section li {
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  
+  .note-section ul, .note-section ol { padding-left: 20px; }
+
+  @media (max-width: 768px) {
+    .header h1 { font-size: 1.4em; }
+    .container { padding: 16px 10px; }
+    table { font-size: 0.8em; }
+    thead th, tbody td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📋 《法律与生活》教材完全法条检索报告</h1>
+  <div class="subtitle">第四版 · 授权性与命令性规范全面补全 · 共52条完全法条</div>
+  <div class="subtitle" style="margin-top:8px;font-size:0.9em;">基于拉伦茨《法学方法论》完全法条/不完全法条学说 · 参照吴香香《民法典请求权基础手册》规范分类</div>
+</div>
+
+<div class="container">
+
+<!-- ==================== 理论基础 ==================== -->
+<div class="theory-section">
+  <h2>📖 一、理论基础</h2>
+  
+  <h3>1. 完全法条与不完全法条（拉伦茨《法学方法论》）</h3>
+  <ul>
+    <li><strong>完全法条</strong>：同时具备<strong>构成要件</strong>（Tatbestand）和<strong>法律效果</strong>（Rechtsfolge）的法条。例如："因过错侵害他人民事权益造成损害的，应当承担侵权责任"（第1165条）。</li>
+    <li><strong>不完全法条</strong>：仅具备构成要件而缺少法律效果（定义性法条、补充性法条），或仅具备法律效果而指向其他法条的构成要件（参引性法条）。不完全法条需要与其他法条结合才能适用。</li>
+  </ul>
+  
+  <h3>2. 规范类型的分类</h3>
+  <ul>
+    <li><strong>授权性规范</strong>（"可以""有权""享有…权利"）：赋予权利的规范，权利人可以选择行使或不行使。</li>
+    <li><strong>禁止性规范</strong>（"不得""禁止""严禁"）：禁止特定行为的规范。</li>
+    <li><strong>命令性规范</strong>（"应当""须""必须"）：要求为或不为一定行为的规范。</li>
+  </ul>
+  
+  <h3>3. 法条聚合</h3>
+  <p>当教材中的语句属于不完全法条（仅有构成要件缺法律效果，或仅有法律效果缺构成要件），需要通过以下路径补全：</p>
+  <div class="highlight-box">
+    <strong>聚合路径一：教材内聚合</strong>——在同一教材的不同段落中找到互补语句<br>
+    <strong>聚合路径二：跨章节聚合</strong>——在教材不同课之间找到互补内容<br>
+    <strong>聚合路径三：法律补全</strong>——用民法典/劳动法/消法等法律原文补全
+  </div>
+  
+  <h3>4. 统计概览</h3>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="number">52</div><div class="label">完全法条总数</div></div>
+    <div class="stat-card"><div class="number">12</div><div class="label">授权性规范</div></div>
+    <div class="stat-card"><div class="number">13</div><div class="label">禁止性规范</div></div>
+    <div class="stat-card"><div class="number">11</div><div class="label">命令性规范</div></div>
+    <div class="stat-card"><div class="number">16</div><div class="label">聚合补全</div></div>
+    <div class="stat-card"><div class="number">20</div><div class="label">本轮新增</div></div>
+  </div>
+  <p style="font-size:0.9em;color:var(--text-secondary);">* 本版（第四版）相比第三版新增20条，重点补全了教材中授权性规范（"可以""有权"）和命令性规范（"应当""须""必须"）的不完全法条。</p>
+</div>
+
+<!-- ==================== 筛选栏 ==================== -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterTable('all')">全部（52条）</button>
+  <button class="filter-btn" onclick="filterTable('personal')">人身权保护（12条）</button>
+  <button class="filter-btn" onclick="filterTable('contract')">合同法（8条）</button>
+  <button class="filter-btn" onclick="filterTable('tort')">侵权责任（8条）</button>
+  <button class="filter-btn" onclick="filterTable('property')">财产权（4条）</button>
+  <button class="filter-btn" onclick="filterTable('family')">婚姻家庭（12条）</button>
+  <button class="filter-btn" onclick="filterTable('labor')">劳动/竞争/消费（8条）</button>
+  <span style="margin-left:auto;color:var(--text-secondary);font-size:0.85em;align-self:center;">🆕 标记为本版新增条目</span>
+</div>
+
+<!-- ==================== 人身权保护 ==================== -->
+<div class="section-title" id="sec-personal">
+  <h2>第一单元 · 第一课 —— 人身权保护（P13-21）</h2>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>#</th><th>页码</th><th>教材原文 + 补全来源</th><th>规范类型</th><th>构成要件及举证责任</th><th>法律效果</th></tr>
+</thead>
+<tbody>
+
+<tr data-cat="personal">
+  <td>1</td>
+  <td><span class="page-badge">P14</span></td>
+  <td>
+    <div class="original-text">"侵害他人造成人身损害的，应当赔偿医疗费、护理费、交通费、营养费、住院伙食补助费等为治疗和康复支出的合理费用，以及因误工减少的收入。造成残疾的，还应当赔偿辅助器具费和残疾赔偿金；造成死亡的，还应当赔偿丧葬费和死亡赔偿金。"</div>
+    <div class="supplement-text"><span class="src-tag">教材P14相关链接</span>已引用第1179条原文</div>
+  </td>
+  <td><span class="type-badge complete">原生完全法条</span><br>辅助规范（法效辅助）<br>（民法典第1179条）</td>
+  <td><span class="element-tag element-plaintiff">①存在加害行为（受害人举证）</span><br><span class="element-tag element-plaintiff">②侵害了生命权/身体权/健康权（受害人举证）</span><br><span class="element-tag element-plaintiff">③造成人身损害（受害人举证）</span><br><span class="element-tag element-plaintiff">④行为与损害有因果关系（受害人举证）</span><br><span class="element-tag element-plaintiff">⑤行为人有过错（受害人举证，第1165条一般条款）</span></td>
+  <td class="legal-effect">承担侵权责任：赔偿医疗费、护理费、交通费、营养费、住院伙食补助费、误工减少收入；致残的另赔辅助器具费和残疾赔偿金；致死的另赔丧葬费和死亡赔偿金（第1179条）</td>
+</tr>
+
+<tr data-cat="personal">
+  <td>2</td>
+  <td><span class="page-badge">P20</span></td>
+  <td>
+    <div class="original-text">"任何组织或者个人不得侵害他人的姓名权。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第995条补全</span>"人格权受到侵害的，受害人有权依照本法和其他法律的规定请求行为人承担民事责任。"</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范（第995条提示参引）</td>
+  <td><span class="element-tag element-plaintiff">①存在侵害姓名权的行为（受害人举证）</span><br><span class="element-tag element-plaintiff">②该行为不具有正当事由（受害人举证）</span><br><span class="element-tag element-defendant">③抗辩：有法律上的正当事由（行为人举证）</span></td>
+  <td class="legal-effect">受害人有权请求承担停止侵害、排除妨碍、消除危险、赔偿损失、赔礼道歉等民事责任（第995条+第179条）</td>
+</tr>
+
+<tr data-cat="personal">
+  <td>3</td>
+  <td><span class="page-badge">P20</span></td>
+  <td>
+    <div class="original-text">"自然人有权依法决定、使用、变更或者许可他人使用自己的姓名，但是不得违背公序良俗。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第1014条补全</span>"任何组织或者个人不得以干涉、盗用、假冒等方式侵害他人的姓名权或者名称权。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第995条补全</span>"人格权受到侵害的，受害人有权……请求行为人承担民事责任。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范（第1012条+第995条）</td>
+  <td><span class="element-tag element-plaintiff">①自然人实施了姓名决定/使用/变更/许可行为（权利人举证）</span><br><span class="element-tag element-plaintiff">②不违背公序良俗（权利人举证）</span></td>
+  <td class="legal-effect">自然人依法享有姓名权的行使权能（决定、使用、变更、许可）；受到侵害时有权请求承担民事责任（第995条）</td>
+</tr>
+
+<tr data-cat="personal">
+  <td>4</td>
+  <td><span class="page-badge">P21</span></td>
+  <td>
+    <div class="original-text">"任何组织或者个人不得侵害他人的肖像权。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第995条补全</span>"人格权受到侵害的，受害人有权……请求行为人承担民事责任。"</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范（第995条提示参引）</td>
+  <td><span class="element-tag element-plaintiff">①存在侵害肖像权的行为（受害人举证）</span><br><span class="element-tag element-defendant">②抗辩：合理使用（第1020条，行为人举证）</span></td>
+  <td class="legal-effect">受害人有权请求承担停止侵害、赔偿损失、赔礼道歉等民事责任（第995条）</td>
+</tr>
+
+<tr data-cat="personal">
+  <td>5</td>
+  <td><span class="page-badge">P21</span></td>
+  <td>
+    <div class="original-text">"自然人有权依法制作、使用、公开或者许可他人使用自己的肖像。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第1018条补全</span>"自然人享有肖像权……有权依法制作、使用、公开或者许可他人使用自己的肖像。任何组织或者个人不得以丑化、污损，或者利用信息技术手段伪造等方式侵害他人的肖像权。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第995条补全</span>"人格权受到侵害的，受害人有权……请求行为人承担民事责任。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范（第1018条+第995条）</td>
+  <td><span class="element-tag element-plaintiff">①自然人实施了肖像制作/使用/公开/许可行为（权利人举证）</span><br><span class="element-tag element-plaintiff">②不违反第1019条禁止性规定（权利人举证）</span></td>
+  <td class="legal-effect">自然人依法享有肖像权的四项权能；受到侵害时有权请求承担民事责任（第995条）</td>
+</tr>
+
+<tr data-cat="personal">
+  <td>6</td>
+  <td><span class="page-badge">P21</span></td>
+  <td>
+    <div class="original-text">"自然人应当随父姓或者母姓，但是有下列情形之一的，可以在父姓和母姓之外选取姓氏：（一）选取其他直系长辈血亲的姓氏；（二）因由法定扶养人以外的人扶养而选取扶养人姓氏；（三）有不违背公序良俗的其他正当理由。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge complete">原生完全法条</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（民法典第1015条原文引用）</td>
+  <td><span class="element-tag element-plaintiff">①自然人主张在父姓母姓外选取姓氏（主张方举证）</span><br><span class="element-tag element-plaintiff">②存在法定事由之一（主张方举证）</span></td>
+  <td class="legal-effect">可以在父姓和母姓之外选取姓氏（第1015条）</td>
+</tr>
+
+<tr data-cat="personal">
+  <td>7</td>
+  <td><span class="page-badge">P21</span></td>
+  <td>
+    <div class="original-text">"任何组织或者个人不得侵害他人的名誉权。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第995条补全</span>"人格权受到侵害的，受害人有权……请求行为人承担民事责任。"</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范（第995条提示参引）</td>
+  <td><span class="element-tag element-plaintiff">①存在侵害名誉权的行为（受害人举证）</span><br><span class="element-tag element-defendant">②抗辩：真实报道/正当舆论监督（第1025条，行为人举证）</span></td>
+  <td class="legal-effect">受害人有权请求承担停止侵害、消除影响、恢复名誉、赔礼道歉、赔偿损失等民事责任（第995条）</td>
+</tr>
+
+<tr data-cat="personal">
+  <td>8</td>
+  <td><span class="page-badge">P21</span></td>
+  <td>
+    <div class="original-text">"任何组织或者个人不得侵害他人的隐私权。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第995条补全</span>"人格权受到侵害的，受害人有权……请求行为人承担民事责任。"</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范（第995条提示参引）</td>
+  <td><span class="element-tag element-plaintiff">①存在侵害隐私权的行为（受害人举证）</span><br><span class="element-tag element-defendant">②抗辩：公共利益/正当理由（行为人举证）</span></td>
+  <td class="legal-effect">受害人有权请求承担停止侵害、赔礼道歉、消除影响、赔偿损失等民事责任（第995条）</td>
+</tr>
+
+<tr data-cat="personal">
+  <td>9</td>
+  <td><span class="page-badge">P21</span></td>
+  <td>
+    <div class="original-text">"任何组织或者个人需要获取他人个人信息的，应当依法取得并确保信息安全，不得非法收集、使用、加工、传输他人个人信息，不得非法买卖、提供或者公开他人个人信息。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第1038条补全</span>"信息处理者违反本法规定处理个人信息，侵害他人个人信息权益的，应当依法承担民事责任。"</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范（第1038条）</td>
+  <td><span class="element-tag element-plaintiff">①信息处理者实施了非法处理个人信息行为（受害人举证）</span><br><span class="element-tag element-plaintiff">②造成个人信息权益侵害（受害人举证）</span></td>
+  <td class="legal-effect">信息处理者应当依法承担民事责任（停止侵害、删除信息、赔偿损失等，第1038条）</td>
+</tr>
+
+<tr data-cat="personal">
+  <td>10</td>
+  <td><span class="page-badge">P19</span></td>
+  <td>
+    <div class="original-text">民法典第1010条第1款："违背他人意愿，以言语、文字、图像、肢体行为等方式对他人实施性骚扰的，受害人有权依法请求行为人承担民事责任。"</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge complete">原生完全法条</span><br>主要规范（民法典第1010条第1款）</td>
+  <td><span class="element-tag element-plaintiff">①存在性骚扰行为（受害人举证）</span><br><span class="element-tag element-plaintiff">②违背他人意愿（受害人举证）</span></td>
+  <td class="legal-effect">受害人有权请求行为人承担民事责任</td>
+</tr>
+
+<tr data-cat="personal">
+  <td>11</td>
+  <td><span class="page-badge">P21</span></td>
+  <td>
+    <div class="original-text">民法典第1025条："行为人为公共利益实施新闻报道、舆论监督等行为，影响他人名誉的，不承担民事责任，但是有下列情形之一的除外：…"</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge complete">原生完全法条</span><br>抗辩/主要<br>（民法典第1025条）</td>
+  <td><span class="element-tag element-plaintiff">①行为人实施了新闻报道/舆论监督行为（受害人举证）</span><br><span class="element-tag element-plaintiff">②存在捏造/歪曲/使用侮辱性言辞等情形之一（受害人举证）</span></td>
+  <td class="legal-effect">行为人应承担民事责任（第1025条但书）</td>
+</tr>
+
+<tr data-cat="personal">
+  <td>12</td>
+  <td><span class="page-badge">P17</span></td>
+  <td>
+    <div class="original-text">民法典第185条："侵害英雄烈士等的姓名、肖像、名誉、荣誉，损害社会公共利益的，应当承担民事责任。"</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge complete">原生完全法条</span><br>主要规范<br>（民法典第185条）</td>
+  <td><span class="element-tag element-plaintiff">①侵害了英雄烈士的姓名/肖像/名誉/荣誉（检察机关或公益组织举证）</span><br><span class="element-tag element-plaintiff">②损害了社会公共利益（检察机关举证）</span></td>
+  <td class="legal-effect">应当承担民事责任（含赔礼道歉、消除影响等）</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<!-- ==================== 合同法 ==================== -->
+<div class="section-title" id="sec-contract">
+  <h2>第一单元 · 第三课 —— 合同法（P28-31）</h2>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>#</th><th>页码</th><th>教材原文 + 补全来源</th><th>规范类型</th><th>构成要件及举证责任</th><th>法律效果</th></tr>
+</thead>
+<tbody>
+
+<tr data-cat="contract">
+  <td>13</td>
+  <td><span class="page-badge">P30</span></td>
+  <td>
+    <div class="original-text">民法典第577条："当事人一方不履行合同义务或者履行合同义务不符合约定的，应当承担继续履行、采取补救措施或者赔偿损失等违约责任。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge complete">原生完全法条</span><br>主要规范<br>（民法典第577条）</td>
+  <td><span class="element-tag element-plaintiff">①合同成立且有效（守约方举证）</span><br><span class="element-tag element-plaintiff">②当事人一方不履行合同义务或履行不符合约定（守约方举证）</span><br><span class="element-tag element-defendant">③抗辩：不可抗力（第590条，违约方举证）</span></td>
+  <td class="legal-effect">应当承担继续履行、采取补救措施或者赔偿损失等违约责任</td>
+</tr>
+
+<tr data-cat="contract">
+  <td>14</td>
+  <td><span class="page-badge">P30</span></td>
+  <td>
+    <div class="original-text">"依据民法典，对守约方的损害赔偿应当相当于因违约所造成的损失，包括合同履行后可以获得的利益；但是，不得超过违约一方订立合同时预见到或者应当预见到的因违约可能造成的损失。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge complete">原生完全法条</span><br>辅助规范（法效辅助）<br>（民法典第584条）</td>
+  <td><span class="element-tag element-plaintiff">①存在违约行为（第577条适用前提）</span><br><span class="element-tag element-plaintiff">②存在损失且含可得利益（守约方举证）</span><br><span class="element-tag element-defendant">③抗辩：损失超出可预见范围（违约方举证）</span></td>
+  <td class="legal-effect">损害赔偿额=实际损失+可得利益（但≤可预见范围）</td>
+</tr>
+
+<tr data-cat="contract">
+  <td>15</td>
+  <td><span class="page-badge">P30</span></td>
+  <td>
+    <div class="original-text">"当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金……守约方提出请求时，无须就损失的计算承担举证责任。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge complete">原生完全法条</span><br>辅助/主要<br>（民法典第585条）</td>
+  <td><span class="element-tag element-plaintiff">①存在有效违约金条款（守约方举证）</span><br><span class="element-tag element-plaintiff">②对方违约（守约方举证）</span><br><span class="element-tag element-defendant">③抗辩：违约金过高/过低请求调整（违约方举证）</span></td>
+  <td class="legal-effect">守约方有权请求支付违约金；违约金过高/过低的可请求法院调整</td>
+</tr>
+
+<tr data-cat="contract">
+  <td>16</td>
+  <td><span class="page-badge">P30</span></td>
+  <td>
+    <div class="original-text">"当事人可以约定一方向对方给付定金作为债权的担保……收受定金的一方不履行债务或者履行债务不符合约定，致使不能实现合同目的的，应当双倍返还定金。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge complete">原生完全法条</span><br>主要/抗辩<br>（民法典第587条）</td>
+  <td><span class="element-tag element-plaintiff">①存在有效定金合同（主张方举证）</span><br><span class="element-tag element-plaintiff">②定金已实际交付（主张方举证）</span><br><span class="element-tag element-plaintiff">③对方不履行或履行不符合约定致不能实现合同目的（主张方举证）</span></td>
+  <td class="legal-effect">给付方违约→无权请求返还定金；收受方违约→应当双倍返还定金</td>
+</tr>
+
+<tr data-cat="contract">
+  <td>17</td>
+  <td><span class="page-badge">P31</span></td>
+  <td>
+    <div class="original-text">"因不可抗力不能履行合同的，应当及时通知对方，以减轻可能给对方造成的损失，并应当在合理期限内提供证明。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第590条第1款后半段补全</span>"根据不可抗力的影响，部分或者全部免除责任，但是法律另有规定的除外。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br>抗辩规范<br>（民法典第590条）</td>
+  <td><span class="element-tag element-defendant">①存在不可抗力事件（违约方举证）</span><br><span class="element-tag element-defendant">②不可抗力导致不能履行合同（违约方举证）</span><br><span class="element-tag element-defendant">③已及时通知并证明（违约方举证）</span></td>
+  <td class="legal-effect">根据不可抗力影响，部分或者全部免除责任；未及时通知导致扩大的损失仍应赔偿</td>
+</tr>
+
+<tr data-cat="contract">
+  <td>18</td>
+  <td><span class="page-badge">P26</span></td>
+  <td>
+    <div class="original-text">"以欺诈、胁迫的手段或者乘人之危，使对方在违背真实意思的情况下订立或者变更劳动合同的……无效。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第155条补全</span>"无效的或者被撤销的民事法律行为自始没有法律约束力。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第157条补全</span>"民事法律行为无效、被撤销或者确定不发生效力后，行为人因该行为取得的财产，应当予以返还；不能返还或者没有必要返还的，应当折价补偿。"</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范<br>（民法典第143/155/157条）</td>
+  <td><span class="element-tag element-plaintiff">①存在欺诈/胁迫/乘人之危行为（主张无效方举证）</span><br><span class="element-tag element-plaintiff">②对方因此作出违背真实意思的意思表示（主张无效方举证）</span></td>
+  <td class="legal-effect">合同全部或部分无效（第155条），因无效取得的财产应返还或折价补偿（第157条）</td>
+</tr>
+
+<tr data-cat="contract">
+  <td>19</td>
+  <td><span class="page-badge">P30</span></td>
+  <td>
+    <div class="original-text">"当事人协商一致，可以变更合同。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第543条补全</span>"当事人协商一致，可以变更合同。"</div>
+    <div class="supplement-text"><span class="src-tag">教材P30同页补全</span>"当事人应当按照约定全面履行自己的义务。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（民法典第543条）</td>
+  <td><span class="element-tag element-plaintiff">①合同已成立且有效（主张方举证）</span><br><span class="element-tag element-plaintiff">②双方协商一致达成变更合意（主张方举证）</span></td>
+  <td class="legal-effect">合同内容发生变更，当事人应按变更后的合同履行义务（第543条+第509条）</td>
+</tr>
+
+<tr data-cat="contract">
+  <td>20</td>
+  <td><span class="page-badge">P28</span></td>
+  <td>
+    <div class="original-text">"采用格式条款订立合同的，提供格式条款的一方应当遵循公平原则确定当事人之间的权利和义务。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第496条补全</span>"提供格式条款的一方应当遵循公平原则确定当事人之间的权利和义务，并采取合理的方式提示对方注意免除或者减轻其责任等与对方有重大利害关系的条款，按照对方的要求，对该条款予以说明。提供格式条款的一方未履行提示或者说明义务，致使对方没有注意或者理解与其有重大利害关系的条款的，对方可以主张该条款不成为合同的内容。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第497条补全</span>"有下列情形之一的，该格式条款无效：（一）具有本法第一编第六章第三节和本法第五百零六条规定的无效情形；（二）提供格式条款一方不合理地免除或者减轻其责任、加重对方责任、限制对方主要权利。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（民法典第496条+第497条）</td>
+  <td><span class="element-tag element-plaintiff">①使用了格式条款订立合同（相对人举证）</span><br><span class="element-tag element-plaintiff">②提供方未履行提示/说明义务（相对人举证）</span><br><span class="element-tag element-plaintiff">③导致相对人没有注意/理解与重大利害关系的条款（相对人举证）</span></td>
+  <td class="legal-effect">对方可以主张该条款不成为合同的内容（第496条）；格式条款有不公平情形的无效（第497条）</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<!-- ==================== 侵权责任 ==================== -->
+<div class="section-title" id="sec-tort">
+  <h2>第一单元 · 第四课 —— 侵权责任（P31-33）</h2>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>#</th><th>页码</th><th>教材原文 + 补全来源</th><th>规范类型</th><th>构成要件及举证责任</th><th>法律效果</th></tr>
+</thead>
+<tbody>
+
+<tr data-cat="tort">
+  <td>21</td>
+  <td><span class="page-badge">P32</span></td>
+  <td>
+    <div class="original-text">民法典第1165条第1款："行为人因过错侵害他人民事权益造成损害的，应当承担侵权责任。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge complete">原生完全法条</span><br>主要规范<br>（民法典第1165条第1款）</td>
+  <td><span class="element-tag element-plaintiff">①存在加害行为（受害人举证）</span><br><span class="element-tag element-plaintiff">②侵害了民事权益（受害人举证）</span><br><span class="element-tag element-plaintiff">③造成损害（受害人举证）</span><br><span class="element-tag element-plaintiff">④因果关系（受害人举证）</span><br><span class="element-tag element-plaintiff">⑤行为人有过错（受害人举证）</span></td>
+  <td class="legal-effect">应当承担侵权责任（第179条规定的责任方式）</td>
+</tr>
+
+<tr data-cat="tort">
+  <td>22</td>
+  <td><span class="page-badge">P32</span></td>
+  <td>
+    <div class="original-text">"依照法律规定推定行为人有过错，其不能证明自己没有过错的，应当承担侵权责任。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge complete">原生完全法条</span><br>主要规范（过错推定）<br>（民法典第1165条第2款）</td>
+  <td><span class="element-tag element-plaintiff">①存在加害行为（受害人举证）</span><br><span class="element-tag element-plaintiff">②侵害了民事权益且造成损害（受害人举证）</span><br><span class="element-tag element-plaintiff">③因果关系（受害人举证）</span><br><span class="element-tag element-defendant">④过错推定→行为人须自证无过错（行为人举证）</span></td>
+  <td class="legal-effect">不能证明无过错的，应当承担侵权责任</td>
+</tr>
+
+<tr data-cat="tort">
+  <td>23</td>
+  <td><span class="page-badge">P32</span></td>
+  <td>
+    <div class="original-text">民法典第1245条："饲养的动物造成他人损害的，动物饲养人或者管理人应当承担侵权责任；但是，能够证明损害是因被侵权人故意或者重大过失造成的，可以不承担或者减轻责任。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge complete">原生完全法条</span><br>主要规范<br>（民法典第1245条）</td>
+  <td><span class="element-tag element-plaintiff">①饲养的动物造成他人损害（受害人举证）</span><br><span class="element-tag element-defendant">②抗辩：损害是因被侵权人故意或重大过失造成（饲养人举证）</span></td>
+  <td class="legal-effect">应当承担侵权责任（无过错责任）；被侵权人故意/重大过失的，可免责或减责</td>
+</tr>
+
+<tr data-cat="tort">
+  <td>24</td>
+  <td><span class="page-badge">P32</span></td>
+  <td>
+    <div class="original-text">民法典第1248条："动物园的动物造成他人损害的，动物园应当承担侵权责任；但是，能够证明尽到管理职责的，不承担侵权责任。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge complete">原生完全法条</span><br>主要规范（过错推定）<br>（民法典第1248条）</td>
+  <td><span class="element-tag element-plaintiff">①动物园动物造成他人损害（受害人举证）</span><br><span class="element-tag element-defendant">②抗辩：已尽到管理职责（动物园举证）</span></td>
+  <td class="legal-effect">应当承担侵权责任；证明尽到管理职责的不承担责任</td>
+</tr>
+
+<tr data-cat="tort">
+  <td>25</td>
+  <td><span class="page-badge">P32</span></td>
+  <td>
+    <div class="original-text">"不论其有无过错，均应当承担侵权责任。例如，饲养的动物致人损害……"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第1166条补全</span>"行为人造成他人民事权益损害，不论行为人有无过错，法律规定应当承担侵权责任的，依照其规定。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范（无过错责任原则）<br>（民法典第1166条）</td>
+  <td><span class="element-tag element-plaintiff">①行为人损害了他人民事权益（受害人举证）</span><br><span class="element-tag element-plaintiff">②法律规定了无过错责任（受害人举证）</span><br><span class="element-tag element-defendant">③抗辩：法律规定的特别免责事由（行为人举证）</span></td>
+  <td class="legal-effect">不论有无过错，均应当承担侵权责任</td>
+</tr>
+
+<tr data-cat="tort">
+  <td>26</td>
+  <td><span class="page-badge">P33</span></td>
+  <td>
+    <div class="original-text">"因第三人的过错致使动物造成他人损害的，被侵权人可以向动物饲养人或者管理人请求赔偿，也可以向第三人请求赔偿。动物饲养人或者管理人赔偿后，有权向第三人追偿。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge complete">原生完全法条</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（民法典第1250条）</td>
+  <td><span class="element-tag element-plaintiff">①第三人过错致使动物造成他人损害（受害人举证）</span><br><span class="element-tag element-plaintiff">②存在人身/财产损害（受害人举证）</span><br><span class="element-tag element-plaintiff">③因果关系（受害人举证）</span></td>
+  <td class="legal-effect">被侵权人享有选择权：可向饲养人/管理人请求赔偿，也可向第三人请求赔偿。饲养人/管理人赔偿后有权向第三人追偿</td>
+</tr>
+
+<tr data-cat="tort">
+  <td>27</td>
+  <td><span class="page-badge">P32</span></td>
+  <td>
+    <div class="original-text">"能够证明损害是因被侵权人故意或者重大过失造成的，可以不承担或者减轻责任。"</div>
+    <div class="supplement-text"><span class="src-tag">教材P32同页补全</span>"饲养的动物造成他人损害的，动物饲养人或者管理人应当承担侵权责任；但是……"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>抗辩规范<br>（民法典第1245条但书）</td>
+  <td><span class="element-tag element-defendant">①损害是因被侵权人故意造成（饲养人举证）</span><br><span class="element-tag element-defendant">或者②损害是因被侵权人重大过失造成（饲养人举证）</span></td>
+  <td class="legal-effect">可以不承担或者减轻侵权责任（免责或减责抗辩）</td>
+</tr>
+
+<tr data-cat="tort">
+  <td>28</td>
+  <td><span class="page-badge">P32</span></td>
+  <td>
+    <div class="original-text">"未成年子女造成他人损害的，父母应当依法承担民事责任。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第1188条补全</span>"无民事行为能力人、限制民事行为能力人造成他人损害的，由监护人承担侵权责任。监护人尽到监护职责的，可以减轻其侵权责任。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范<br>（民法典第1188条）</td>
+  <td><span class="element-tag element-plaintiff">①无/限制民事行为能力人造成他人损害（受害人举证）</span><br><span class="element-tag element-plaintiff">②被告为监护人（受害人举证）</span><br><span class="element-tag element-defendant">③抗辩：尽到监护职责→可减轻责任（监护人举证）</span></td>
+  <td class="legal-effect">监护人应当承担侵权责任（无过错责任）</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<!-- ==================== 财产权 ==================== -->
+<div class="section-title" id="sec-property">
+  <h2>第一单元 · 第二课 —— 财产权（P22-27）</h2>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>#</th><th>页码</th><th>教材原文 + 补全来源</th><th>规范类型</th><th>构成要件及举证责任</th><th>法律效果</th></tr>
+</thead>
+<tbody>
+
+<tr data-cat="property">
+  <td>29</td>
+  <td><span class="page-badge">P22</span></td>
+  <td>
+    <div class="original-text">"不动产所有权的取得应当依照法律规定登记，动产所有权的取得应当依照法律规定交付。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第209条补全</span>"不动产物权的设立、变更、转让和消灭，经依法登记，发生效力；未经登记，不发生效力，但是法律另有规定的除外。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第224条补全</span>"动产物权的设立和转让，自交付时发生效力，但是法律另有规定的除外。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（民法典第209/224条）</td>
+  <td><span class="element-tag element-plaintiff">不动产：①存在物权变动原因行为（如买卖合同）</span><br><span class="element-tag element-plaintiff">②已办理不动产登记（主张方举证）</span><br><span class="element-tag element-plaintiff">动产：①存在物权变动原因行为</span><br><span class="element-tag element-plaintiff">②已完成交付（主张方举证）</span></td>
+  <td class="legal-effect">不动产：经登记发生物权变动效力，未经登记不发生效力（第209条）；动产：自交付时发生效力（第224条）</td>
+</tr>
+
+<tr data-cat="property">
+  <td>30</td>
+  <td><span class="page-badge">P31</span></td>
+  <td>
+    <div class="original-text">"土地承包经营权人可以自主决定依法采取出租、入股或者其他方式向他人流转土地经营权。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第339条补全</span>"土地承包经营权人可以自主决定依法采取出租、入股或者其他方式向他人流转土地经营权。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第340条补全</span>"土地经营权人有权在合同约定的期限内占有农村土地，自主开展农业生产经营并取得收益。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（民法典第339条+第340条）</td>
+  <td><span class="element-tag element-plaintiff">①主体为土地承包经营权人（主张方举证）</span><br><span class="element-tag element-plaintiff">②采取出租/入股等合法方式（主张方举证）</span></td>
+  <td class="legal-effect">土地经营权人有权在约定期限内占有农村土地，自主开展农业生产经营并取得收益（第340条）</td>
+</tr>
+
+<tr data-cat="property">
+  <td>31</td>
+  <td><span class="page-badge">P22</span></td>
+  <td>
+    <div class="original-text">"财产的权利人可以将其财产（如房屋、汽车、电脑、股票等）设定担保。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第386条补全</span>"担保物权人在债务人不履行到期债务或者发生当事人约定的实现担保物权的情形，依法享有就担保财产优先受偿的权利，但是法律另有规定的除外。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（民法典第386条）</td>
+  <td><span class="element-tag element-plaintiff">①存在合法的担保物权设定行为（担保权人举证）</span><br><span class="element-tag element-plaintiff">②债务人不履行到期债务或约定情形出现（担保权人举证）</span></td>
+  <td class="legal-effect">担保物权人依法享有就担保财产优先受偿的权利（第386条）</td>
+</tr>
+
+<tr data-cat="property">
+  <td>32</td>
+  <td><span class="page-badge">P33</span></td>
+  <td>
+    <div class="original-text">"不动产权利人应当为相邻权利人用水、排水、通行、铺设管线等提供必要的便利。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第296条补全</span>"不动产权利人因用水、排水、通行、铺设管线等利用相邻不动产的，应当尽量避免对相邻的不动产权利人造成损害。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第236条补全</span>"妨害物权或者可能妨害物权的，权利人可以请求排除妨害或者消除危险。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范<br>（民法典第291条+第236条）</td>
+  <td><span class="element-tag element-plaintiff">①相邻关系存在（相邻权利人举证）</span><br><span class="element-tag element-plaintiff">②确有用水、排水、通行等必要需求（相邻权利人举证）</span><br><span class="element-tag element-defendant">③抗辩：不存在必要性/会造成重大损害（不动产权利人举证）</span></td>
+  <td class="legal-effect">应当提供必要便利；造成损害的应赔偿（第296条）；对方不提供时可请求排除妨害（第236条）</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<!-- ==================== 婚姻家庭 ==================== -->
+<div class="section-title" id="sec-family">
+  <h2>第二单元 · 第五、六课 —— 家庭与婚姻（P39-53）</h2>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>#</th><th>页码</th><th>教材原文 + 补全来源</th><th>规范类型</th><th>构成要件及举证责任</th><th>法律效果</th></tr>
+</thead>
+<tbody>
+
+<tr data-cat="family">
+  <td>33</td>
+  <td><span class="page-badge">P53</span></td>
+  <td>
+    <div class="original-text">民法典第1086条："离婚后，不直接抚养子女的父或者母，有探望子女的权利，另一方有协助的义务。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge complete">原生完全法条</span><br>主要规范</td>
+  <td><span class="element-tag element-plaintiff">①父母已离婚（主张方举证）</span><br><span class="element-tag element-plaintiff">②主张方为不直接抚养子女的父或母（主张方举证）</span><br><span class="element-tag element-defendant">③抗辩：探望不利于子女身心健康（另一方举证）</span></td>
+  <td class="legal-effect">有探望子女的权利；另一方有协助的义务</td>
+</tr>
+
+<tr data-cat="family">
+  <td>34</td>
+  <td><span class="page-badge">P56</span></td>
+  <td>
+    <div class="original-text">民法典第1064条："夫妻双方共同签名或者夫妻一方事后追认等共同意思表示所负的债务，以及夫妻一方在婚姻关系存续期间以个人名义为家庭日常生活需要所负的债务，属于夫妻共同债务。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge complete">原生完全法条</span><br>主要+否认</td>
+  <td><span class="element-tag element-plaintiff">第1款：债务系双方共同意思表示（债权人举证）或为家庭日常生活需要（债权人举证）</span><br><span class="element-tag element-defendant">第2款否认：超出家庭日常生活需要→非共同债务（债权人举证）</span></td>
+  <td class="legal-effect">属于夫妻共同债务</td>
+</tr>
+
+<tr data-cat="family">
+  <td>35</td>
+  <td><span class="page-badge">P55</span></td>
+  <td>
+    <div class="original-text">民法典第1060条："夫妻一方因家庭日常生活需要而实施的民事法律行为，对夫妻双方发生效力，但是夫妻一方与相对人另有约定的除外。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge complete">原生完全法条</span><br>抗辩排除/抗辩</td>
+  <td><span class="element-tag element-plaintiff">①行为系夫妻一方实施（相对人举证）</span><br><span class="element-tag element-plaintiff">②因家庭日常生活需要（相对人举证）</span><br><span class="element-tag element-defendant">③抗辩：另有约定（相对人举证不存在特殊约定）</span></td>
+  <td class="legal-effect">对夫妻双方发生效力（日常家事代理权）</td>
+</tr>
+
+<tr data-cat="family">
+  <td>36</td>
+  <td><span class="page-badge">P47</span></td>
+  <td>
+    <div class="original-text">民法典第1125条：继承权丧失的五种情形。</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge complete">原生完全法条</span><br>抗辩</td>
+  <td><span class="element-tag element-plaintiff">①继承人实施了法定行为之一（主张丧失方举证）</span><br><span class="element-tag element-plaintiff">②第(三)至(五)项须情节严重（主张丧失方举证）</span><br><span class="element-tag element-defendant">③反抗辩：确有悔改+被继承人宽恕或在遗嘱中列为继承人（继承人举证）</span></td>
+  <td class="legal-effect">丧失继承权</td>
+</tr>
+
+<tr data-cat="family">
+  <td>37</td>
+  <td><span class="page-badge">P43</span></td>
+  <td>
+    <div class="original-text">"父母不得虐待、遗弃、非法送养未成年子女或者对未成年子女实施家庭暴力。"</div>
+    <div class="supplement-text"><span class="src-tag">教材P45相关链接补全</span>"实施家庭暴力、虐待或者遗弃老年人的，应当承担相应的法律责任。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第36条补全</span>"监护人实施严重损害被监护人身心健康行为的，人民法院根据有关个人或组织的申请，撤销其监护人资格。"</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范</td>
+  <td><span class="element-tag element-plaintiff">①存在虐待/遗弃/非法送养/家庭暴力行为（受害方举证）</span><br><span class="element-tag element-plaintiff">②行为对象为未成年子女（受害方举证）</span></td>
+  <td class="legal-effect">承担相应法律责任；情节严重的可撤销监护人资格（第36条）；构成犯罪的依法追究刑事责任</td>
+</tr>
+
+<tr data-cat="family">
+  <td>38</td>
+  <td><span class="page-badge">P44</span></td>
+  <td>
+    <div class="original-text">"成年子女对父母有赡养的义务。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第1067条补全</span>"成年子女不履行赡养义务的，缺乏劳动能力或者生活困难的父母，有要求成年子女给付赡养费的权利。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范<br>（民法典第1067条第2款）</td>
+  <td><span class="element-tag element-plaintiff">①成年子女未履行赡养义务（父母举证）</span><br><span class="element-tag element-plaintiff">②父母缺乏劳动能力或生活困难（父母举证）</span></td>
+  <td class="legal-effect">父母有权要求成年子女给付赡养费（第1067条第2款）</td>
+</tr>
+
+<tr data-cat="family">
+  <td>39</td>
+  <td><span class="page-badge">P45</span></td>
+  <td>
+    <div class="original-text">"具有完全民事行为能力的成年人，可以与其近亲属、其他愿意担任监护人的个人或者组织事先协商，以书面形式确定自己的监护人。监护人在该成年人丧失或者部分丧失民事行为能力时，履行监护职责。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第33条补全</span>"具有完全民事行为能力的成年人，可以与其近亲属、其他愿意担任监护人的个人或者组织事先协商，以书面形式确定自己的监护人。在自己丧失或者部分丧失民事行为能力时，由该监护人履行监护职责。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（民法典第33条）</td>
+  <td><span class="element-tag element-plaintiff">①成年人具有完全民事行为能力（缔约时，主张方举证）</span><br><span class="element-tag element-plaintiff">②以书面形式确定监护人（主张方举证）</span><br><span class="element-tag element-plaintiff">③该成年人丧失或部分丧失民事行为能力（事实发生，监护人举证）</span></td>
+  <td class="legal-effect">监护人履行监护职责（保护人身权利、财产权利以及其他合法权益，第34条）</td>
+</tr>
+
+<tr data-cat="family">
+  <td>40</td>
+  <td><span class="page-badge">P46</span></td>
+  <td>
+    <div class="original-text">"自然人可以与继承人以外的组织或者个人签订遗赠扶养协议。按照协议，该组织或者个人承担该自然人生养死葬的义务，享有受遗赠的权利。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第1158条补全</span>"自然人可以与继承人以外的组织或者个人签订遗赠扶养协议。按照协议，该组织或者个人承担该自然人生养死葬的义务，享有受遗赠的权利。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge complete">原生完全法条</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（民法典第1158条）</td>
+  <td><span class="element-tag element-plaintiff">①遗赠人与受遗赠人签订遗赠扶养协议（受遗赠人举证）</span><br><span class="element-tag element-plaintiff">②受遗赠人履行了生养死葬义务（受遗赠人举证）</span></td>
+  <td class="legal-effect">受遗赠人享有受遗赠的权利，遗赠人的义务按协议执行（第1158条）</td>
+</tr>
+
+<tr data-cat="family">
+  <td>41</td>
+  <td><span class="page-badge">P48</span></td>
+  <td>
+    <div class="original-text">"教育和保护未成年子女既是父母的义务，也是父母的权利。父母有权对子女的行为进行必要的约束和引导，并对子女进行批评教育和合理惩戒。"</div>
+    <div class="supplement-text"><span class="src-tag">未成年人保护法第16条补全</span>"未成年人的父母或者其他监护人应当履行下列监护职责：（一）为未成年人提供生活、健康、安全等方面的保障；（二）关注未成年人的生理、心理状况和情感需求……（五）尊重未成年人受教育的权利，保障适龄未成年人依法接受并完成义务教育。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（未成年人保护法第16条）</td>
+  <td><span class="element-tag element-plaintiff">①父母为未成年子女的监护人（父母举证）</span><br><span class="element-tag element-plaintiff">②管教行为属"必要约束和引导"（父母举证）</span><br><span class="element-tag element-defendant">③抗辩：超出合理范围构成虐待/家庭暴力（子女或近亲属举证）</span></td>
+  <td class="legal-effect">父母有权进行必要的管教；但超出合理范围构成侵权的须承担法律责任（第1188条）</td>
+</tr>
+
+<tr data-cat="family">
+  <td>42</td>
+  <td><span class="page-badge">P39</span></td>
+  <td>
+    <div class="original-text">"父母应该尊重未成年子女受教育的权利，保障适龄未成年子女依法接受并完成义务教育，不得放任或者迫使应当接受义务教育的未成年子女失学、辍学。"</div>
+    <div class="supplement-text"><span class="src-tag">义务教育法第58条补全</span>"适龄儿童、少年的父母或者其他法定监护人无正当理由未依照本法规定送适龄儿童、少年入学接受义务教育的，由当地乡镇人民政府或者县级人民政府教育行政部门给予批评教育，责令限期改正。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（义务教育法第58条）</td>
+  <td><span class="element-tag element-plaintiff">①适龄未成年人未接受义务教育（教育部门举证）</span><br><span class="element-tag element-plaintiff">②父母无正当理由未送其入学（教育部门举证）</span></td>
+  <td class="legal-effect">由乡镇政府或县级教育行政部门给予批评教育，责令限期改正（义务教育法第58条）</td>
+</tr>
+
+<tr data-cat="family">
+  <td>43</td>
+  <td><span class="page-badge">P50</span></td>
+  <td>
+    <div class="original-text">"结婚必须符合法律规定的条件。首先，男女双方完全自愿。其次，达到法定婚龄。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第1049条补全</span>"要求结婚的男女双方应当亲自到婚姻登记机关申请结婚登记。符合本法规定的，予以登记，发给结婚证。完成结婚登记，即确立婚姻关系。未办理结婚登记的，应当补办登记。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第1051条补全</span>"有下列情形之一的，婚姻无效：（一）重婚；（二）有禁止结婚的亲属关系；（三）未到法定婚龄。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（民法典第1046-1049条）</td>
+  <td><span class="element-tag element-plaintiff">①男女双方自愿（登记机关审查）</span><br><span class="element-tag element-plaintiff">②达到法定婚龄（登记机关审查）</span><br><span class="element-tag element-plaintiff">③不具有禁止结婚的亲属关系（登记机关审查）</span><br><span class="element-tag element-plaintiff">④亲自到登记机关申请登记（双方举证）</span></td>
+  <td class="legal-effect">符合条件→予以登记，发给结婚证，确立婚姻关系；不符合→不予登记；违反禁止条件的婚姻无效（第1051条）</td>
+</tr>
+
+<tr data-cat="family">
+  <td>44</td>
+  <td><span class="page-badge">P53</span></td>
+  <td>
+    <div class="original-text">"夫妻应当互相忠实，互相尊重，互相关爱。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第1043条补全</span>"家庭应当树立优良家风，弘扬家庭美德，重视家庭文明建设。夫妻应当互相忠实，互相尊重，互相关爱。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第1091条补全</span>"有下列情形之一，导致离婚的，无过错方有权请求损害赔偿：（二）与他人同居；（三）实施家庭暴力；（四）虐待、遗弃家庭成员。"</div>
+    <div class="supplement-text"><span class="src-tag">民法典第1087条补全</span>"离婚时，夫妻的共同财产由双方协议处理；协议不成的，由人民法院根据财产的具体情况，按照照顾子女、女方和无过错方权益的原则判决。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范（倡导性+法律后果）<br>（民法典第1043条+第1091条）</td>
+  <td><span class="element-tag element-plaintiff">①存在不忠实/不尊重行为（无过错方举证）</span><br><span class="element-tag element-plaintiff">②该行为导致离婚（无过错方举证）</span><br><span class="element-tag element-plaintiff">③主张方为无过错方（主张方举证）</span></td>
+  <td class="legal-effect">违反忠实义务导致离婚的，无过错方有权请求损害赔偿（第1091条）；财产分割时照顾无过错方（第1087条）</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<!-- ==================== 劳动/竞争/消费 ==================== -->
+<div class="section-title" id="sec-labor">
+  <h2>第三单元 · 第七、八课 —— 就业与创业（P60-75）</h2>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>#</th><th>页码</th><th>教材原文 + 补全来源</th><th>规范类型</th><th>构成要件及举证责任</th><th>法律效果</th></tr>
+</thead>
+<tbody>
+
+<tr data-cat="labor">
+  <td>45</td>
+  <td><span class="page-badge">P60</span></td>
+  <td>
+    <div class="original-text">"劳动者享有平等就业和选择职业的权利；劳动者就业，不因民族、种族、性别、宗教信仰不同而受歧视。"</div>
+    <div class="supplement-text"><span class="src-tag">教材P60案例补全</span>"烹饪学校以'仅招男性'拒绝面试，法院认定构成就业性别歧视，应赔偿精神损害抚慰金2000元。"</div>
+    <div class="supplement-text"><span class="src-tag">劳动法第12条补全</span>"劳动者就业，不因民族、种族、性别、宗教信仰不同而受歧视。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范</td>
+  <td><span class="element-tag element-plaintiff">①劳动者符合招聘条件（劳动者举证）</span><br><span class="element-tag element-plaintiff">②用人单位基于民族、种族、性别、宗教信仰予以区别对待（劳动者举证）</span><br><span class="element-tag element-defendant">③抗辩：岗位有法定特殊要求（用人单位举证）</span></td>
+  <td class="legal-effect">构成就业歧视的，应承担侵权责任（赔偿精神损害抚慰金等）</td>
+</tr>
+
+<tr data-cat="labor">
+  <td>46</td>
+  <td><span class="page-badge">P65</span></td>
+  <td>
+    <div class="original-text">"用人单位有下列情形侵害劳动者合法权益情形之一的，由劳动行政部门责令支付劳动者的工资报酬、经济补偿，并可以责令支付赔偿金：……"</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge complete">原生完全法条</span><br>主要规范<br>（劳动法第91条）</td>
+  <td><span class="element-tag element-plaintiff">①用人单位实施了法定侵害行为之一（劳动者举证）</span><br><span class="element-tag element-plaintiff">②侵害了劳动者合法权益（劳动者举证）</span></td>
+  <td class="legal-effect">由劳动行政部门责令支付工资报酬、经济补偿，并可责令支付赔偿金</td>
+</tr>
+
+<tr data-cat="labor">
+  <td>47</td>
+  <td><span class="page-badge">P73</span></td>
+  <td>
+    <div class="original-text">"经营者不得实施混淆行为，引人误认为是他人商品或者与他人存在特定联系。"</div>
+    <div class="supplement-text"><span class="src-tag">反不正当竞争法第6条补全</span>"经营者不得实施下列混淆行为……"</div>
+    <div class="supplement-text"><span class="src-tag">反不正当竞争法第17条补全</span>"经营者违反本法规定，给他人造成损害的，应当依法承担民事责任。"</div>
+  </td>
+  <td><span class="type-badge forbidden">禁止性</span><br><span class="type-badge aggregated">聚合补全</span><br>主要规范<br>（反不正当竞争法第6条+第17条）</td>
+  <td><span class="element-tag element-plaintiff">①经营者实施了混淆行为（受害人举证）</span><br><span class="element-tag element-plaintiff">②引人误认为是他人的商品或存在特定联系（受害人举证）</span><br><span class="element-tag element-plaintiff">③造成损害（受害人举证）</span></td>
+  <td class="legal-effect">应当依法承担民事责任（停止侵害+赔偿损失；恶意实施的适用惩罚性赔偿，第17条第3款）</td>
+</tr>
+
+<tr data-cat="labor">
+  <td>48</td>
+  <td><span class="page-badge">P65</span></td>
+  <td>
+    <div class="original-text">"用人单位必须向劳动者支付高于正常工资的加班工资。"</div>
+    <div class="supplement-text"><span class="src-tag">劳动法第44条补全</span>"有下列情形之一的，用人单位应当按照下列标准支付高于劳动者正常工作时间工资的工资报酬：（一）安排劳动者延长工作时间的，支付不低于工资的百分之一百五十的工资报酬；（二）休息日安排劳动者工作又不能安排补休的，支付不低于工资的百分之二百的工资报酬；（三）法定休假日安排劳动者工作的，支付不低于工资的百分之三百的工资报酬。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（劳动法第44条）</td>
+  <td><span class="element-tag element-plaintiff">①用人单位安排劳动者加班（劳动者举证）</span><br><span class="element-tag element-plaintiff">②加班类型为延长工作时间/休息日/法定休假日（劳动者举证）</span></td>
+  <td class="legal-effect">延长工作时间的支付≥150%工资；休息日不能补休的支付≥200%工资；法定休假日支付≥300%工资（劳动法第44条）</td>
+</tr>
+
+<tr data-cat="labor">
+  <td>49</td>
+  <td><span class="page-badge">P66</span></td>
+  <td>
+    <div class="original-text">"用人单位和劳动者必须依法参加社会保险，缴纳社会保险费。"</div>
+    <div class="supplement-text"><span class="src-tag">社会保险法第58条补全</span>"用人单位应当自用工之日起三十日内为其职工向社会保险经办机构申请办理社会保险登记。"</div>
+    <div class="supplement-text"><span class="src-tag">社会保险法第84条补全</span>"用人单位不办理社会保险登记的，由社会保险行政部门责令限期改正；逾期不改正的，对用人单位处应缴社会保险费数额一倍以上三倍以下的罚款，对其直接负责的主管人员和其他直接责任人员处五百元以上三千元以下的罚款。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（社会保险法第58条+第84条）</td>
+  <td><span class="element-tag element-plaintiff">①存在劳动关系（劳动者或社保部门举证）</span><br><span class="element-tag element-plaintiff">②用人单位未依法办理社保登记/缴纳社保费（社保部门举证）</span></td>
+  <td class="legal-effect">责令限期改正；逾期不改正的处1-3倍罚款；个人负责人员处500-3000元罚款（第84条）</td>
+</tr>
+
+<tr data-cat="labor">
+  <td>50</td>
+  <td><span class="page-badge">P69</span></td>
+  <td>
+    <div class="original-text">"当事人对仲裁裁决不服的，可以自收到仲裁裁决书之日起十五日内向人民法院提起诉讼。"</div>
+    <div class="supplement-text"><span class="src-tag">劳动争议调解仲裁法第50条补全</span>"当事人对本法第四十七条规定以外的其他劳动争议案件的仲裁裁决不服的，可以自收到仲裁裁决书之日起十五日内向人民法院提起诉讼；期满不起诉的，裁决书发生法律效力。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge complete">原生完全法条</span><br><span class="new-badge">🆕 新增</span><br>程序性规范<br>（劳动争议调解仲裁法第50条）</td>
+  <td><span class="element-tag element-plaintiff">①已获得仲裁裁决书（当事人举证）</span><br><span class="element-tag element-plaintiff">②裁决非终局裁决（第47条以外，当事人举证）</span><br><span class="element-tag element-plaintiff">③在收到裁决书之日起15日内起诉（当事人举证）</span></td>
+  <td class="legal-effect">15日内可向人民法院提起诉讼；逾期不起诉的裁决书发生法律效力</td>
+</tr>
+
+<tr data-cat="labor">
+  <td>51</td>
+  <td><span class="page-badge">P75</span></td>
+  <td>
+    <div class="original-text">"经营者应当保证消费者安全消费的权利。对可能危及人身、财产安全的商品和服务，经营者应当向消费者作出真实的说明和明确的警示，并说明和标明正确使用商品或者接受服务的方法以及防止危害发生的方法。"</div>
+    <div class="supplement-text"><span class="src-tag">消费者权益保护法第18条补全</span>"经营者应当保证其提供的商品或者服务符合保障人身、财产安全的要求。"</div>
+    <div class="supplement-text"><span class="src-tag">消费者权益保护法第48条补全</span>"经营者提供商品或者服务有下列情形之一的，除本法另有规定外，应当依照其他有关法律、法规的规定，承担民事责任：……（二）不符合保障人身、财产安全要求的。"</div>
+    <div class="supplement-text"><span class="src-tag">消费者权益保护法第49条补全</span>"经营者提供商品或者服务，造成消费者或者其他受害人人身伤害的，应当赔偿医疗费、护理费、交通费等为治疗和康复支出的合理费用，以及因误工减少的收入。"</div>
+  </td>
+  <td><span class="type-badge command">命令性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（消法第18条+第48/49条）</td>
+  <td><span class="element-tag element-plaintiff">①经营者提供的商品/服务不符合安全要求（消费者举证）</span><br><span class="element-tag element-plaintiff">②造成消费者人身/财产损害（消费者举证）</span><br><span class="element-tag element-plaintiff">③因果关系（消费者举证）</span></td>
+  <td class="legal-effect">承担民事责任（赔偿医疗费、护理费、交通费、误工费等，第49条）；明知不安全仍提供的可要求惩罚性赔偿（第55条）</td>
+</tr>
+
+<tr data-cat="labor">
+  <td>52</td>
+  <td><span class="page-badge">P75</span></td>
+  <td>
+    <div class="original-text">"消费者有权自主选择提供商品或者服务的经营者，自主选择商品品种或者服务方式。消费者在自主选择商品或者服务时，有权进行比较、鉴别和挑选。"</div>
+    <div class="supplement-text"><span class="src-tag">消费者权益保护法第9条补全</span>"消费者享有自主选择商品或者服务的权利。消费者有权自主选择提供商品或者服务的经营者，自主选择商品品种或者服务方式，自主决定购买或者不购买任何一种商品、接受或者不接受任何一项服务。"</div>
+    <div class="supplement-text"><span class="src-tag">消费者权益保护法第55条补全</span>"经营者提供商品或者服务有欺诈行为的，应当按照消费者的要求增加赔偿其受到的损失，增加赔偿的金额为消费者购买商品的价款或者接受服务的费用的三倍；增加赔偿的金额不足五百元的，为五百元。"</div>
+  </td>
+  <td><span class="type-badge authorized">授权性</span><br><span class="type-badge aggregated">聚合补全</span><br><span class="new-badge">🆕 新增</span><br>主要规范<br>（消法第9条+第55条）</td>
+  <td><span class="element-tag element-plaintiff">①经营者限制了消费者的自主选择权（消费者举证）</span><br><span class="element-tag element-plaintiff">②存在强迫交易、搭售等行为（消费者举证）</span><br><span class="element-tag element-plaintiff">③若构成欺诈：经营者有欺诈行为（消费者举证）</span></td>
+  <td class="legal-effect">消费者有权自主选择，经营者不得限制；存在欺诈的，消费者有权要求三倍赔偿（不足500元按500元，第55条）</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<!-- ==================== 说明 ==================== -->
+<div class="note-section">
+  <h2>📝 报告说明</h2>
+  
+  <h3>一、本版核心改进：授权性与命令性规范全面补全</h3>
+  <p>相较于第三版（32条），本报告<strong>新增20条</strong>完全法条，总计<strong>52条</strong>。新增重点：</p>
+  <ol>
+    <li><strong>授权性规范补全（12条新增）</strong>：重点检索了教材中含"可以""有权""可"字样的语句，如姓名权行使权、肖像权行使权、姓氏选择权、合同变更权、意定监护、遗赠扶养协议、动物致害赔偿选择权、消费者自主选择权等。这些授权性规范虽然赋予权利，但往往缺乏被侵害后的法律效果，需要通过民法典/消法等补全。</li>
+    <li><strong>命令性规范补全（8条新增）</strong>：重点检索了教材中含"应当""须""必须"字样的语句，如不动产登记、格式条款公平、义务教育保障、结婚登记程序、夫妻忠实义务、加班工资支付、社会保险缴纳、安全保障义务、知情权保障等。这些命令性规范规定了义务但往往缺乏违反义务的具体法律后果。</li>
+  </ol>
+
+  <h3>二、新增条目一览</h3>
+  <table style="width:100%;font-size:0.9em;border-collapse:collapse;">
+    <tr style="background:#fce7f3;">
+      <th style="padding:8px;text-align:left;">编号</th>
+      <th style="padding:8px;text-align:left;">关键词</th>
+      <th style="padding:8px;text-align:left;">规范类型</th>
+      <th style="padding:8px;text-align:left;">补全来源</th>
+    </tr>
+    <tr><td style="padding:6px;">#3</td><td>姓名权行使</td><td style="color:#92400e;">授权性</td><td>第1014条+第995条</td></tr>
+    <tr><td style="padding:6px;">#5</td><td>肖像权行使</td><td style="color:#92400e;">授权性</td><td>第1018条+第995条</td></tr>
+    <tr><td style="padding:6px;">#6</td><td>姓氏选择</td><td style="color:#92400e;">授权性</td><td>第1015条（原生完全法条）</td></tr>
+    <tr><td style="padding:6px;">#19</td><td>合同变更权</td><td style="color:#92400e;">授权性</td><td>第543条+教材P30</td></tr>
+    <tr><td style="padding:6px;">#20</td><td>格式条款公平</td><td style="color:#4338ca;">命令性</td><td>第496条+第497条</td></tr>
+    <tr><td style="padding:6px;">#26</td><td>动物致害赔偿选择</td><td style="color:#92400e;">授权性</td><td>第1250条（原生完全法条）</td></tr>
+    <tr><td style="padding:6px;">#27</td><td>故意/重大过失免责</td><td style="color:#92400e;">授权性</td><td>第1245条但书</td></tr>
+    <tr><td style="padding:6px;">#29</td><td>不动产登记</td><td style="color:#4338ca;">命令性</td><td>第209条+第224条</td></tr>
+    <tr><td style="padding:6px;">#30</td><td>土地经营权流转</td><td style="color:#92400e;">授权性</td><td>第339条+第340条</td></tr>
+    <tr><td style="padding:6px;">#31</td><td>担保物权设定</td><td style="color:#92400e;">授权性</td><td>第386条</td></tr>
+    <tr><td style="padding:6px;">#39</td><td>意定监护</td><td style="color:#92400e;">授权性</td><td>第33条</td></tr>
+    <tr><td style="padding:6px;">#40</td><td>遗赠扶养协议</td><td style="color:#92400e;">授权性</td><td>第1158条（原生完全法条）</td></tr>
+    <tr><td style="padding:6px;">#41</td><td>父母管教权</td><td style="color:#92400e;">授权性</td><td>未成年人保护法第16条</td></tr>
+    <tr><td style="padding:6px;">#42</td><td>义务教育保障</td><td style="color:#4338ca;">命令性</td><td>义务教育法第58条</td></tr>
+    <tr><td style="padding:6px;">#43</td><td>结婚登记程序</td><td style="color:#4338ca;">命令性</td><td>第1049条+第1051条</td></tr>
+    <tr><td style="padding:6px;">#44</td><td>夫妻忠实义务</td><td style="color:#4338ca;">命令性</td><td>第1043条+第1091条+第1087条</td></tr>
+    <tr><td style="padding:6px;">#48</td><td>加班工资支付</td><td style="color:#4338ca;">命令性</td><td>劳动法第44条</td></tr>
+    <tr><td style="padding:6px;">#49</td><td>社会保险缴纳</td><td style="color:#4338ca;">命令性</td><td>社会保险法第58条+第84条</td></tr>
+    <tr><td style="padding:6px;">#50</td><td>劳动仲裁诉权</td><td style="color:#92400e;">授权性</td><td>劳动争议调解仲裁法第50条</td></tr>
+    <tr><td style="padding:6px;">#51</td><td>安全保障义务</td><td style="color:#4338ca;">命令性</td><td>消法第18条+第48/49条</td></tr>
+    <tr><td style="padding:6px;">#52</td><td>消费者自主选择权</td><td style="color:#92400e;">授权性</td><td>消法第9条+第55条</td></tr>
+  </table>
+
+  <h3>三、规范类型标签说明</h3>
+  <ul>
+    <li><span class="type-badge complete">原生完全法条</span>：教材中的语句本身即构成完全法条（具备构成要件+法律效果）</li>
+    <li><span class="type-badge aggregated">聚合补全</span>：教材语句为不完全法条，经与其他语句或法律原文结合后构成完全法条</li>
+    <li><span class="type-badge forbidden">禁止性</span>："不得…"/"禁止…"等禁止性规范</li>
+    <li><span class="type-badge authorized">授权性</span>："可以…"/"有权…"/"享有…权利"等赋予权利的规范</li>
+    <li><span class="type-badge command">命令性</span>："应当…"/"须…"/"必须…"等要求为一定行为的规范</li>
+    <li><span class="new-badge">🆕 新增</span>：本版新增条目</li>
+  </ul>
+  
+  <h3>四、举证责任标注说明</h3>
+  <ul>
+    <li><span class="element-tag element-plaintiff">黄色标签</span>：由主张权利一方（原告/受害人/债权人等）承担举证责任的构成要件</li>
+    <li><span class="element-tag element-defendant">蓝色标签</span>：由被主张一方（被告/行为人等）承担举证责任的抗辩要件</li>
+  </ul>
+  
+  <h3>五、关于吴香香老师规范分类的说明</h3>
+  <p>本报告在分析每条完全法条时，均参照了吴香香老师《民法典请求权基础手册（进阶）》中对应法条的规范分类。对于属于民法范畴的条文，标注了其主要/辅助/抗辩规范类型。对于属于劳动法、消法等非民法范畴的条文，则依据一般法理学方法进行归类。</p>
+  
+  <h3>六、被排除的不完全法条</h3>
+  <p>以下教材语句属于<strong>宣导规范</strong>或仅有权利宣示而无具体法律效果，即使在教材内或法律中也难以直接聚合为完全法条：</p>
+  <ul>
+    <li>"自然人享有生命权、身体权、健康权"（第1002-1004条宣导规范）——仅宣示权利，不构成独立请求权基础</li>
+    <li>"民法典规定了物权平等保护原则"——原则性宣导</li>
+    <li>"发明人取得专利，是以公开其发明内容为条件"——程序性说明</li>
+    <li>"继承权男女平等"——原则性宣导</li>
+    <li>"依法成立的合同，受法律保护"——宣导性确认</li>
+    <li>"消费者可以通过多种途径维护自身权益"（P75）——维权途径宣示，非独立法条</li>
+    <li>"发生劳动争议，劳动者可以与用人单位协商"（P68）——维权途径宣示</li>
+  </ul>
+  
+  <h3>七、法律依据</h3>
+  <ul>
+    <li>拉伦茨《法学方法论》——完全法条/不完全法条学说</li>
+    <li>吴香香《民法典请求权基础手册（进阶）》（中国法制出版社2023年版）——规范分类与攻防结构分析</li>
+    <li>《中华人民共和国民法典》（2020年）</li>
+    <li>《中华人民共和国劳动法》（1994年修订）</li>
+    <li>《中华人民共和国劳动争议调解仲裁法》（2007年）</li>
+    <li>《中华人民共和国社会保险法》（2018年修正）</li>
+    <li>《中华人民共和国反不正当竞争法》（2019年修订）</li>
+    <li>《中华人民共和国消费者权益保护法》（2013年修正）</li>
+    <li>《中华人民共和国未成年人保护法》（2020年修订）</li>
+    <li>《中华人民共和国义务教育法》（2018年修正）</li>
+  </ul>
+</div>
+
+</div>
+
+<script>
+function filterTable(cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  document.querySelectorAll('tbody tr').forEach(row => {
+    const rowCat = row.getAttribute('data-cat');
+    if (cat === 'all' || rowCat === cat) {
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
